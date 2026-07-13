@@ -1,0 +1,75 @@
+{
+  "protocol_version": "evidence_snapshot/v1",
+  "snapshot_id": "snap_demo_001",
+  "source_repo": "github:a-green-hand-jack/example-research",
+  "source_commit": "0123456789abcdef",
+  "source_dirty": false,
+  "created_at": "2026-07-13T00:00:00Z",
+  "producer": {
+    "name": "example-research-exporter",
+    "version": "0.1.0"
+  },
+  "serialization": {
+    "canonical": "json/sorted-keys/no-insignificant-whitespace",
+    "checksum": "sha256:payload"
+  },
+  "checksum": "sha256:93b046752a93ff4e03e323b489fe031a9d948859723b6146dda413542507ff1b",
+  "parent_snapshot_id": null,
+  "supersedes": [],
+  "projection": {
+    "policy": "complete",
+    "description": "Minimal fictional public fixture."
+  },
+  "payload": {
+    "claims": [
+      {
+        "id": "rclaim_demo_accuracy",
+        "status": "verified",
+        "scope": "demo benchmark",
+        "strength": "supported",
+        "provenance": {
+          "source_commit": "0123456789abcdef"
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "evidence_demo_eval",
+        "claim_ids": [
+          "rclaim_demo_accuracy"
+        ],
+        "kind": "evaluation",
+        "verification_state": "verified",
+        "provenance": {
+          "run_id": "run_demo_001"
+        }
+      }
+    ],
+    "results": [
+      {
+        "id": "result_demo_metric",
+        "evidence_ids": [
+          "evidence_demo_eval"
+        ],
+        "metric": "accuracy",
+        "value": 0.91,
+        "state": "complete",
+        "verification_state": "verified",
+        "provenance": {
+          "metric_source": "metrics/demo.json"
+        }
+      }
+    ],
+    "artifacts": [
+      {
+        "id": "artifact_demo_table",
+        "kind": "table",
+        "result_ids": [
+          "result_demo_metric"
+        ],
+        "uri": "artifacts/table-demo.json",
+        "checksum": "sha256:fictional"
+      }
+    ]
+  }
+}

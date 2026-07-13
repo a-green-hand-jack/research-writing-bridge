@@ -1,0 +1,21 @@
+{
+  "schema_version": "bridge-compatibility/v1",
+  "entries": [
+    {
+      "protocol": "1.0.0",
+      "chassis": "1.0.0",
+      "research": "0.1.0",
+      "writing": "0.1.0",
+      "status": "supported",
+      "last_verified": {
+        "fixtures": [
+          "fixtures/protocol/evidence_snapshot/v1/minimal-valid.json",
+          "fixtures/protocol/evidence_request/v1/valid-request.json",
+          "fixtures/protocol/publication_receipt/v1/valid-receipt.json"
+        ],
+        "commit": "unreleased"
+      },
+      "notes": "Initial contract-only fixture compatibility."
+    }
+  ]
+}

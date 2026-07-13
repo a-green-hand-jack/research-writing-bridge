@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/a-green-hand-jack/research-writing-bridge/protocol/evidence_request/v1/schema.json",
+  "title": "evidence_request/v1",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "request_id",
+    "source_writing_repo",
+    "source_writing_commit",
+    "target_research_repo",
+    "paper_context",
+    "request_type",
+    "question",
+    "acceptance_criteria",
+    "status"
+  ],
+  "properties": {
+    "protocol_version": { "const": "evidence_request/v1" },
+    "request_id": { "type": "string", "minLength": 1 },
+    "source_writing_repo": { "type": "string", "minLength": 1 },
+    "source_writing_commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+    "target_research_repo": { "type": "string", "minLength": 1 },
+    "paper_context": { "type": "object" },
+    "referenced_research_ids": { "type": "array", "items": { "type": "string" } },
+    "request_type": {
+      "enum": ["experiment", "ablation", "verification", "clarification", "artifact", "numeric_check"]
+    },
+    "question": { "type": "string", "minLength": 1 },
+    "acceptance_criteria": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "priority": { "enum": ["low", "normal", "high", "urgent"] },
+    "deadline": { "type": ["string", "null"] },
+    "status": {
+      "enum": ["draft", "submitted", "accepted", "rejected", "needs-clarification", "resolved", "cancelled"]
+    },
+    "resolution_reference": { "type": ["string", "null"] },
+    "supersedes": { "type": "array", "items": { "type": "string" } },
+    "duplicate_of": { "type": ["string", "null"] }
+  }
+}
