@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/a-green-hand-jack/research-writing-bridge/protocol/evidence_snapshot/v1/schema.json",
+  "title": "evidence_snapshot/v1",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "snapshot_id",
+    "source_repo",
+    "source_commit",
+    "source_dirty",
+    "created_at",
+    "producer",
+    "serialization",
+    "checksum",
+    "payload"
+  ],
+  "properties": {
+    "protocol_version": { "const": "evidence_snapshot/v1" },
+    "snapshot_id": { "type": "string", "minLength": 1 },
+    "source_repo": { "type": "string", "minLength": 1 },
+    "source_commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+    "source_dirty": { "type": "boolean" },
+    "created_at": { "type": "string" },
+    "producer": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" }
+      }
+    },
+    "serialization": {
+      "type": "object",
+      "required": ["canonical", "checksum"],
+      "properties": {
+        "canonical": { "const": "json/sorted-keys/no-insignificant-whitespace" },
+        "checksum": { "const": "sha256:payload" }
+      }
+    },
+    "checksum": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "parent_snapshot_id": { "type": ["string", "null"] },
+    "supersedes": { "type": "array", "items": { "type": "string" } },
+    "projection": {
+      "type": "object",
+      "required": ["policy"],
+      "properties": {
+        "policy": { "enum": ["complete", "filtered"] },
+        "description": { "type": "string" }
+      }
+    },
+    "payload": {
+      "type": "object",
+      "required": ["claims", "evidence", "results", "artifacts"],
+      "properties": {
+        "claims": { "type": "array" },
+        "evidence": { "type": "array" },
+        "results": { "type": "array" },
+        "artifacts": { "type": "array" }
+      }
+    }
+  }
+}

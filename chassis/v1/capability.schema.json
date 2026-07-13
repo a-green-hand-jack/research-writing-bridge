@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/a-green-hand-jack/research-writing-bridge/chassis/v1/capability.schema.json",
+  "title": "Bridge chassis capability contract v1",
+  "type": "object",
+  "required": [
+    "id",
+    "status",
+    "purpose",
+    "inputs",
+    "outputs",
+    "validators",
+    "human_gates",
+    "paths",
+    "adapters",
+    "completion_contract",
+    "schema_version"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$" },
+    "status": {
+      "enum": ["local", "candidate", "proposed", "provisional", "stable", "deprecated", "retired"]
+    },
+    "purpose": { "type": "string", "minLength": 1 },
+    "inputs": { "type": "array", "items": { "type": "string" } },
+    "outputs": { "type": "array", "items": { "type": "string" } },
+    "validators": { "type": "array", "items": { "type": "string" } },
+    "human_gates": { "type": "array", "items": { "type": "string" } },
+    "paths": {
+      "type": "object",
+      "required": ["allowed", "read_only", "forbidden"],
+      "properties": {
+        "allowed": { "type": "array", "items": { "type": "string" } },
+        "read_only": { "type": "array", "items": { "type": "string" } },
+        "forbidden": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "adapters": {
+      "type": "object",
+      "required": ["canonical_source", "generated", "parity"],
+      "properties": {
+        "canonical_source": { "type": "string" },
+        "generated": { "type": "boolean" },
+        "parity": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "parity_exemptions": { "type": "array", "items": { "type": "string" } },
+    "completion_contract": { "type": "string", "minLength": 1 },
+    "schema_version": { "const": "chassis-capability/v1" }
+  }
+}

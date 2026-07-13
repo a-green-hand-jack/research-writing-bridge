@@ -1,0 +1,27 @@
+{
+  "protocol_version": "evidence_request/v1",
+  "request_id": "ereq_demo_001",
+  "source_writing_repo": "github:a-green-hand-jack/example-writing",
+  "source_writing_commit": "fedcba9876543210",
+  "target_research_repo": "github:a-green-hand-jack/example-research",
+  "paper_context": {
+    "paper_claim_id": "pclaim_demo_accuracy",
+    "section": "experiments",
+    "reviewer_risk": "needs ablation support"
+  },
+  "referenced_research_ids": [
+    "rclaim_demo_accuracy"
+  ],
+  "request_type": "ablation",
+  "question": "Can the demo claim be supported by an ablation over the main component?",
+  "acceptance_criteria": [
+    "A verified result references the same research claim.",
+    "The result includes metric source provenance."
+  ],
+  "priority": "normal",
+  "deadline": null,
+  "status": "submitted",
+  "resolution_reference": null,
+  "supersedes": [],
+  "duplicate_of": null
+}

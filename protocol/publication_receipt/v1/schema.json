@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/a-green-hand-jack/research-writing-bridge/protocol/publication_receipt/v1/schema.json",
+  "title": "publication_receipt/v1",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "receipt_id",
+    "writing_repo",
+    "writing_commit",
+    "snapshot_id",
+    "research_source_commit",
+    "consumed_ids",
+    "paper_surface",
+    "wording_strength",
+    "display_policy",
+    "status"
+  ],
+  "properties": {
+    "protocol_version": { "const": "publication_receipt/v1" },
+    "receipt_id": { "type": "string", "minLength": 1 },
+    "writing_repo": { "type": "string", "minLength": 1 },
+    "writing_commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+    "writing_release": { "type": ["string", "null"] },
+    "snapshot_id": { "type": "string", "minLength": 1 },
+    "research_source_commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+    "consumed_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "paper_surface": { "type": "object" },
+    "wording_strength": { "enum": ["planned", "suggestive", "supported", "strong"] },
+    "display_policy": { "type": "object" },
+    "release_surface": { "type": ["string", "null"] },
+    "status": { "enum": ["draft", "paper-facing", "released", "withdrawn"] }
+  }
+}

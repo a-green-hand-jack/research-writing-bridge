@@ -1,0 +1,25 @@
+{
+  "protocol_version": "publication_receipt/v1",
+  "receipt_id": "receipt_demo_001",
+  "writing_repo": "github:a-green-hand-jack/example-writing",
+  "writing_commit": "fedcba9876543210",
+  "writing_release": null,
+  "snapshot_id": "snap_demo_001",
+  "research_source_commit": "0123456789abcdef",
+  "consumed_ids": [
+    "rclaim_demo_accuracy",
+    "result_demo_metric"
+  ],
+  "paper_surface": {
+    "paper_claim_id": "pclaim_demo_accuracy",
+    "section": "experiments",
+    "macro": "DemoAccuracy"
+  },
+  "wording_strength": "supported",
+  "display_policy": {
+    "rounding": "nearest 0.1 percentage point",
+    "format": "percentage"
+  },
+  "release_surface": null,
+  "status": "paper-facing"
+}
